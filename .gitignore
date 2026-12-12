@@ -1,6 +1,16 @@
-node_modules/
+# Datos del sitio en ejecución (no van a git)
+data/config.php
+data/site.json
+data/attempts.json
+data/sessions/
+data/*.lock
+data/*.tmp
+uploads/*
+!uploads/.htaccess
+
+# Locales
 .env
 .env.*
 .local-data/
-.vercel/
+node_modules/
 capturas/
