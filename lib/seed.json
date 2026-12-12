@@ -1,0 +1,37 @@
+{
+  "business": {
+    "name": "Nails by Dani",
+    "tagline": "Manicure semipermanente, nivelación y nail art con un acabado impecable."
+  },
+  "contact": {
+    "whatsapp": "5356136763",
+    "phoneDisplay": "+53 5613 6763",
+    "instagram": "nails__by__dani_",
+    "address": "Flores 319, entre San Leonardo y Enamorados, Santos Suárez, 10 de Octubre, La Habana"
+  },
+  "currency": "CUP",
+  "hours": [
+    { "day": "Lunes", "open": true, "from": "09:00", "to": "17:00" },
+    { "day": "Martes", "open": true, "from": "09:00", "to": "17:00" },
+    { "day": "Miércoles", "open": true, "from": "09:00", "to": "17:00" },
+    { "day": "Jueves", "open": true, "from": "09:00", "to": "17:00" },
+    { "day": "Viernes", "open": true, "from": "09:00", "to": "17:00" },
+    { "day": "Sábado", "open": true, "from": "09:00", "to": "17:00" },
+    { "day": "Domingo", "open": false, "from": "09:00", "to": "17:00" }
+  ],
+  "services": [
+    { "id": "manicure-semipermanente", "name": "Manicure semipermanente", "price": null, "duration": 60 },
+    { "id": "nivelacion-rubber", "name": "Nivelación con base rubber", "price": null, "duration": 90 },
+    { "id": "nail-art-foil", "name": "Nail art / foil dorado", "price": null, "duration": null },
+    { "id": "retiro", "name": "Retiro de semipermanente", "price": null, "duration": 30 }
+  ],
+  "gallery": [
+    { "id": "seed-1", "url": "/img/gallery/trabajo-1.jpg", "alt": "Uñas almendradas en tono vino brillante" },
+    { "id": "seed-2", "url": "/img/gallery/trabajo-2.jpg", "alt": "Uñas color chocolate sobre satén" },
+    { "id": "seed-3", "url": "/img/gallery/trabajo-3.jpg", "alt": "Uñas nude con detalles de foil dorado" },
+    { "id": "seed-4", "url": "/img/gallery/trabajo-4.jpg", "alt": "Uñas cortas en rojo intenso" },
+    { "id": "seed-5", "url": "/img/gallery/trabajo-5.jpg", "alt": "Nivelación con base rubber lechoso" },
+    { "id": "seed-6", "url": "/img/gallery/trabajo-6.jpg", "alt": "Uñas burdeos con foil dorado" },
+    { "id": "seed-7", "url": "/img/gallery/trabajo-7.jpg", "alt": "Uñas largas en vino cereza" }
+  ]
+}

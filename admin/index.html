@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel · Nails by Dani</title>
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <!-- LOGIN -->
+  <main class="login" id="login-view" hidden>
+    <form class="login-card" id="login-form" novalidate>
+      <img src="/img/logo.png" alt="Nails by Dani" width="120" height="120">
+      <h1>Panel de administración</h1>
+      <label>Usuario
+        <input name="user" autocomplete="username" required>
+      </label>
+      <label>Contraseña
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+      <button class="btn btn-wine" type="submit">Entrar</button>
+      <a class="back-link" href="/">← Volver a la página</a>
+    </form>
+  </main>
+
+  <!-- PANEL -->
+  <div class="panel" id="panel-view" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" target="_blank" rel="noopener" title="Ver la página">
+          <img src="/img/logo.png" alt="" width="36" height="36"><span>Nails by Dani</span>
+        </a>
+        <nav class="tabs" role="tablist" aria-label="Secciones del panel">
+          <button role="tab" type="button" aria-selected="true" aria-controls="tab-services" id="t-services">Servicios</button>
+          <button role="tab" type="button" aria-selected="false" aria-controls="tab-gallery" id="t-gallery">Galería</button>
+          <button role="tab" type="button" aria-selected="false" aria-controls="tab-info" id="t-info">Horario y contacto</button>
+        </nav>
+        <button class="btn btn-text" type="button" id="logout">Salir</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- SERVICIOS -->
+      <section class="tab-panel" id="tab-services" role="tabpanel" aria-labelledby="t-services">
+        <div class="panel-head">
+          <div>
+            <h2>Servicios y precios</h2>
+            <p class="hint">Deja el precio vacío para mostrar «Consultar». La duración (en minutos) es opcional. Los cambios se aplican al pulsar «Guardar cambios».</p>
+          </div>
+          <button class="btn btn-ghost" type="button" id="add-service">+ Agregar servicio</button>
+        </div>
+        <div class="service-head" aria-hidden="true">
+          <span>Nombre</span><span>Precio (<span data-currency>CUP</span>)</span><span>Duración (min)</span><span></span>
+        </div>
+        <ol class="service-list" id="service-list"></ol>
+        <p class="empty" id="services-empty" hidden>Aún no hay servicios. Pulsa «Agregar servicio».</p>
+      </section>
+
+      <!-- GALERÍA -->
+      <section class="tab-panel" id="tab-gallery" role="tabpanel" aria-labelledby="t-gallery" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Galería de trabajos</h2>
+            <p class="hint">Las fotos nuevas se suben al momento. El orden, las descripciones y las fotos eliminadas se aplican al pulsar «Guardar cambios».</p>
+          </div>
+          <label class="btn btn-wine upload-btn">
+            + Subir fotos
+            <input type="file" id="upload" accept="image/jpeg,image/png,image/webp" multiple class="visually-hidden">
+          </label>
+        </div>
+        <p class="upload-status" id="upload-status" role="status" hidden></p>
+        <ul class="photo-grid" id="photo-grid"></ul>
+        <p class="empty" id="gallery-empty" hidden>No hay fotos en la galería.</p>
+      </section>
+
+      <!-- HORARIO Y CONTACTO -->
+      <section class="tab-panel" id="tab-info" role="tabpanel" aria-labelledby="t-info" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Horario y contacto</h2>
+            <p class="hint">Marca los días que abres y ajusta las horas.</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <fieldset class="card">
+            <legend>Horario</legend>
+            <div class="hours-list" id="hours-list"></div>
+          </fieldset>
+          <fieldset class="card">
+            <legend>Contacto</legend>
+            <label>WhatsApp (con código de país, solo números)
+              <input id="f-whatsapp" inputmode="numeric" placeholder="5356136763">
+            </label>
+            <label>Teléfono tal como se muestra
+              <input id="f-phone" placeholder="+53 5613 6763">
+            </label>
+            <label>Instagram (sin @)
+              <input id="f-instagram" placeholder="nails__by__dani_">
+            </label>
+            <label>Dirección
+              <textarea id="f-address" rows="3"></textarea>
+            </label>
+            <label>Moneda de los precios
+              <select id="f-currency">
+                <option value="CUP">CUP</option>
+                <option value="USD">USD</option>
+                <option value="MLC">MLC</option>
+                <option value="EUR">EUR</option>
+              </select>
+            </label>
+            <label>Frase de presentación (debajo del título)
+              <textarea id="f-tagline" rows="2" maxlength="140"></textarea>
+            </label>
+          </fieldset>
+        </div>
+      </section>
+    </main>
+
+    <!-- SAVE BAR -->
+    <div class="savebar" id="savebar" hidden>
+      <p>Tienes cambios sin guardar.</p>
+      <div>
+        <button class="btn btn-text" type="button" id="discard">Descartar</button>
+        <button class="btn btn-wine" type="button" id="save">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
