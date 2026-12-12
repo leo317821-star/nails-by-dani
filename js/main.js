@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const WA_MESSAGE = 'Hola Dani, me gustaría reservar una cita 💅';
+  const WA_MESSAGE = 'Hola Dani, me gustaría reservar una cita.';
   const DAY_KEYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
