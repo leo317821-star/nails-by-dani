@@ -50,7 +50,13 @@ Para volver a los datos iniciales, borra `data/site.json` y el contenido de `upl
    php scripts/crear-admin.php
    ```
    Esto genera `data/config.php` con la contraseña cifrada. La contraseña nunca se guarda en texto.
-4. **Sube los archivos a la carpeta `htdocs`.** Usa el **Online File Manager** de InfinityFree o FileZilla con los datos de FTP de tu cuenta. Sube:
+4. **La forma rápida:** arma el ZIP con
+   ```powershell
+   php -d extension=zip scripts/empaquetar.php
+   ```
+   Luego, en el File Manager de InfinityFree, entra en `htdocs`, borra el `index2.html` de bienvenida si existe, sube `publicar/nails-by-dani.zip` y extráelo ahí mismo (clic derecho → *Extract*). El script no deja empaquetar si `data/config.php` todavía tiene la contraseña de prueba.
+
+   **O a mano: sube los archivos a la carpeta `htdocs`.** Usa el **Online File Manager** de InfinityFree o FileZilla con los datos de FTP de tu cuenta. Sube:
    - `.htaccess` (si no lo ves, activa «mostrar archivos ocultos»), `index.html`
    - las carpetas `admin/`, `api/`, `css/`, `js/`, `fonts/`, `img/`, `includes/`
    - `data/`, con solo `.htaccess`, `seed.json` y `config.php`. **No subas** el `site.json` de tus pruebas, salvo que quieras publicar esos datos.
