@@ -65,7 +65,7 @@ Para volver a los datos iniciales, borra `data/site.json` y el contenido de `upl
    **No subas** `capturas/`, `.env.local`, `.local-data/`, `.git/`, `router.php` ni `scripts/`.
 5. Abre `https://tu-dominio/` y luego `https://tu-dominio/admin` para entrar con el usuario del paso 3.
 
-> InfinityFree puede tardar un rato en activar el dominio y el SSL la primera vez. Comprueba también que la página abre desde Cuba: un teléfono con datos móviles y sin VPN.
+> InfinityFree puede tardar un rato en activar el dominio y el SSL la primera vez.
 
 ### Cambiar la contraseña del panel
 Ejecuta `php scripts/crear-admin.php` otra vez y vuelve a subir `data/config.php`. Las sesiones abiertas siguen hasta que caduquen (7 días) o hasta que se cierre la sesión.
@@ -81,7 +81,3 @@ Todo el contenido editable está en `htdocs/data/site.json` y `htdocs/uploads/`.
 - Las fotos se validan por su contenido real y se vuelven a codificar con GD, lo que elimina metadatos y cualquier contenido extraño. Se guardan con un nombre aleatorio y en `uploads/` no se ejecuta código.
 - `data/`, `includes/` y `scripts/` no son accesibles desde la web. Hay cabeceras de seguridad y una Content-Security-Policy en `.htaccess`.
 
-## Pendiente
-- Pedirle a Dani el logo en alta resolución y reemplazar `img/logo.png`.
-- Poner los precios reales desde el panel.
-- Confirmar qué días abre. Por defecto: lunes a sábado, de 9:00 a.m. a 5:00 p.m.
