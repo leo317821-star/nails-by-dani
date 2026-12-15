@@ -36,11 +36,18 @@ if (function_exists('imagecreatefromstring')) {
     $ext = 'jpg';
 }
 
+// Dimensions let the public page reserve space before the photo loads.
+$size = @getimagesizefromstring($data);
+
 if (!is_dir(UPLOAD_DIR)) mkdir(UPLOAD_DIR, 0755, true);
 $file = time() . '-' . bin2hex(random_bytes(6)) . '.' . $ext;
 if (file_put_contents(UPLOAD_DIR . '/' . $file, $data) === false) fail(500, 'No se pudo guardar la foto.');
 
 $photo = ['id' => new_id(), 'url' => '/uploads/' . $file, 'alt' => $alt, 'file' => $file];
+if ($size) {
+    $photo['width'] = $size[0];
+    $photo['height'] = $size[1];
+}
 $ok = with_lock('site', function () use ($photo) {
     $site = get_site();
     $site['gallery'] = $site['gallery'] ?? [];

@@ -26,12 +26,12 @@
     { "id": "retiro", "name": "Retiro de semipermanente", "price": null, "duration": 30 }
   ],
   "gallery": [
-    { "id": "seed-1", "url": "/img/gallery/trabajo-1.jpg", "alt": "Uñas almendradas en tono vino brillante" },
-    { "id": "seed-2", "url": "/img/gallery/trabajo-2.jpg", "alt": "Uñas color chocolate sobre satén" },
-    { "id": "seed-3", "url": "/img/gallery/trabajo-3.jpg", "alt": "Uñas nude con detalles de foil dorado" },
-    { "id": "seed-4", "url": "/img/gallery/trabajo-4.jpg", "alt": "Uñas cortas en rojo intenso" },
-    { "id": "seed-5", "url": "/img/gallery/trabajo-5.jpg", "alt": "Nivelación con base rubber lechoso" },
-    { "id": "seed-6", "url": "/img/gallery/trabajo-6.jpg", "alt": "Uñas burdeos con foil dorado" },
-    { "id": "seed-7", "url": "/img/gallery/trabajo-7.jpg", "alt": "Uñas largas en vino cereza" }
+    { "id": "seed-1", "url": "/img/gallery/trabajo-1.jpg", "alt": "Uñas almendradas en tono vino brillante", "width": 720, "height": 813 },
+    { "id": "seed-2", "url": "/img/gallery/trabajo-2.jpg", "alt": "Uñas color chocolate sobre satén", "width": 720, "height": 1068 },
+    { "id": "seed-3", "url": "/img/gallery/trabajo-3.jpg", "alt": "Uñas nude con detalles de foil dorado", "width": 720, "height": 953 },
+    { "id": "seed-4", "url": "/img/gallery/trabajo-4.jpg", "alt": "Uñas cortas en rojo intenso", "width": 720, "height": 954 },
+    { "id": "seed-5", "url": "/img/gallery/trabajo-5.jpg", "alt": "Nivelación con base rubber lechoso", "width": 720, "height": 954 },
+    { "id": "seed-6", "url": "/img/gallery/trabajo-6.jpg", "alt": "Uñas burdeos con foil dorado", "width": 720, "height": 864 },
+    { "id": "seed-7", "url": "/img/gallery/trabajo-7.jpg", "alt": "Uñas largas en vino cereza", "width": 720, "height": 813 }
   ]
 }

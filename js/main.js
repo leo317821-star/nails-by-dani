@@ -1,4 +1,4 @@
-// Nails by Dani — página pública
+// Nails by Dani: página pública
 (() => {
   'use strict';
 
@@ -36,11 +36,10 @@
     return `≈ ${m} min`;
   }
 
+  const timeFormat = new Intl.DateTimeFormat('es', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' });
   function formatTime(t) {
     const [h, m] = t.split(':').map(Number);
-    const suffix = h < 12 ? 'a.m.' : 'p.m.';
-    const h12 = h % 12 === 0 ? 12 : h % 12;
-    return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
+    return timeFormat.format(Date.UTC(2000, 0, 1, h, m));
   }
 
   // ---------- Render ----------
@@ -97,7 +96,7 @@
       ...galleryData.map((g, i) =>
         el('li', {},
           el('button', { type: 'button', class: 'gallery-item', 'data-index': i, 'aria-label': `Ampliar foto: ${g.alt || 'trabajo de uñas'}` },
-            el('img', { src: g.url, alt: g.alt || 'Trabajo de uñas de Nails by Dani', loading: 'lazy', decoding: 'async' }),
+            el('img', { src: g.url, alt: g.alt || 'Trabajo de uñas de Nails by Dani', width: g.width, height: g.height, loading: 'lazy', decoding: 'async' }),
           ),
         ),
       ),
@@ -193,11 +192,14 @@
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    const close = () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); };
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
+    const label = $('#nav-toggle-label');
+    const setOpen = (open) => {
+      nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
-    });
+      label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+    };
+    const close = () => setOpen(false);
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
     nav.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   }
@@ -252,23 +254,10 @@
     });
   }
 
-  // ---------- Reveal on scroll ----------
-  function initReveal() {
-    if (!('IntersectionObserver' in window)) return;
-    const targets = $$('.section-head, .menu, .visit-card, .cta-inner');
-    const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
-      }
-    }, { rootMargin: '0px 0px -8% 0px' });
-    targets.forEach((t) => { t.classList.add('reveal'); io.observe(t); });
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     $('#year').textContent = new Date().getFullYear();
     initNav();
     initLightbox();
-    initReveal();
     load();
   });
 })();

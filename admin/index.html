@@ -16,7 +16,7 @@
       <img src="/img/logo.png" alt="Nails by Dani" width="120" height="120">
       <h1>Panel de administración</h1>
       <label>Usuario
-        <input name="user" autocomplete="username" required>
+        <input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" required>
       </label>
       <label>Contraseña
         <input name="password" type="password" autocomplete="current-password" required>
@@ -93,19 +93,19 @@
           <fieldset class="card">
             <legend>Contacto</legend>
             <label>WhatsApp (con código de país, solo números)
-              <input id="f-whatsapp" inputmode="numeric" placeholder="5356136763">
+              <input id="f-whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="5356136763">
             </label>
             <label>Teléfono tal como se muestra
-              <input id="f-phone" placeholder="+53 5613 6763">
+              <input id="f-phone" name="phone" type="tel" autocomplete="off" spellcheck="false" placeholder="+53 5613 6763">
             </label>
             <label>Instagram (sin @)
-              <input id="f-instagram" placeholder="nails__by__dani_">
+              <input id="f-instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nails__by__dani_">
             </label>
             <label>Dirección
-              <textarea id="f-address" rows="3"></textarea>
+              <textarea id="f-address" name="address" autocomplete="off" rows="3"></textarea>
             </label>
             <label>Moneda de los precios
-              <select id="f-currency">
+              <select id="f-currency" name="currency">
                 <option value="CUP">CUP</option>
                 <option value="USD">USD</option>
                 <option value="MLC">MLC</option>
@@ -113,7 +113,7 @@
               </select>
             </label>
             <label>Frase de presentación (debajo del título)
-              <textarea id="f-tagline" rows="2" maxlength="140"></textarea>
+              <textarea id="f-tagline" name="tagline" autocomplete="off" rows="2" maxlength="140"></textarea>
             </label>
           </fieldset>
         </div>

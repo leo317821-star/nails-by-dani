@@ -32,7 +32,7 @@ input, select, textarea {
   padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: #fff;
   transition: border-color .2s, box-shadow .2s;
 }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--rose-gold); box-shadow: 0 0 0 3px rgba(185, 132, 102, .2); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--rose-gold); box-shadow: 0 0 0 3px rgba(185, 132, 102, .2); }
 input[aria-invalid="true"] { border-color: var(--wine); box-shadow: 0 0 0 3px rgba(110, 20, 36, .12); }
 label { display: grid; gap: .35rem; font-size: .82rem; font-weight: 500; color: var(--ink-soft); }
 textarea { resize: vertical; }
