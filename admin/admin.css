@@ -24,7 +24,9 @@
 body { margin: 0; font: 400 15px/1.55 "Montserrat", system-ui, sans-serif; color: var(--ink); background: var(--ivory); }
 h1, h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; margin: 0; line-height: 1.15; }
 img { display: block; max-width: 100%; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* Foco: vino sobre fondos claros; dorado sobre la barra oscura de guardado. */
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.savebar :focus-visible { outline-color: var(--gold); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 input, select, textarea {
