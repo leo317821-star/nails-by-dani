@@ -251,6 +251,8 @@ p { margin: 0; }
 }
 .wa-float svg { width: 28px; height: 28px; }
 .wa-float:hover { transform: scale(1.07); background: var(--wine-dark); color: #fff; }
+/* Es fijo y puede quedar sobre fondo claro u oscuro: anillo marfil + vino, visible en ambos. */
+.wa-float:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ivory), 0 0 0 5px var(--wine); }
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
