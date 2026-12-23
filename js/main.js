@@ -72,6 +72,8 @@
     $('#servicios-title').textContent = hasPrices ? 'Servicios y precios' : 'Servicios';
     $('#note-priced').hidden = !hasPrices;
     $('#note-unpriced').hidden = hasPrices || !site.services.length;
+    const hasDurations = site.services.some((s) => s.duration);
+    $$('[data-durations]').forEach((n) => { n.hidden = !hasDurations; });
     if (!site.services.length) {
       list.append(el('li', { class: 'menu-empty' }, 'Pronto publicaremos nuestros servicios. Escríbenos por WhatsApp.'));
       return;
