@@ -121,7 +121,18 @@ function with_lock(string $name, callable $fn)
 function get_site(): array
 {
     $site = read_json_file(DATA_DIR . '/site.json', null);
-    return $site ?? read_json_file(DATA_DIR . '/seed.json', []);
+    $site ??= read_json_file(DATA_DIR . '/seed.json', []);
+    // Corrige también los números que ya se guardaron sin prefijo.
+    if (isset($site['contact']['whatsapp'])) {
+        $site['contact']['whatsapp'] = with_country_code((string) $site['contact']['whatsapp']);
+    }
+    return $site;
+}
+
+/** Los números cubanos tienen 8 dígitos: sin el 53 delante, wa.me y tel: no funcionan. */
+function with_country_code(string $digits): string
+{
+    return strlen($digits) === 8 ? '53' . $digits : $digits;
 }
 
 function save_site(array $site): void
@@ -268,7 +279,7 @@ function clean_site_input(array $input, array $current): array
     $instagram = ltrim(clean_text($input['contact']['instagram'] ?? '', 'Instagram', 30), '@');
     if ($instagram !== '' && !preg_match('/^[A-Za-z0-9._]+$/', $instagram)) bad('Instagram: solo letras, números, puntos y guiones bajos.');
     $contact = [
-        'whatsapp' => $whatsapp,
+        'whatsapp' => with_country_code($whatsapp),
         'phoneDisplay' => clean_text($input['contact']['phoneDisplay'] ?? '', 'Teléfono', 30, 1),
         'instagram' => $instagram,
         'address' => clean_text($input['contact']['address'] ?? '', 'Dirección', 200, 1),
