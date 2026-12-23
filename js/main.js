@@ -43,13 +43,13 @@
   }
 
   // ---------- Render ----------
-  function waLink(number) {
-    return `https://wa.me/${number}?text=${encodeURIComponent(WA_MESSAGE)}`;
+  function waLink(number, text = WA_MESSAGE) {
+    return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
   }
 
   function renderContact(site) {
     const c = site.contact;
-    $$('[data-wa]').forEach((a) => { a.href = waLink(c.whatsapp); });
+    $$('[data-wa]').forEach((a) => { a.href = waLink(c.whatsapp, a.dataset.waText); });
     $$('[data-tel]').forEach((a) => { a.href = `tel:+${c.whatsapp}`; });
     $$('[data-ig]').forEach((a) => {
       const target = a.closest('li') || a;
@@ -67,6 +67,11 @@
     const list = $('#services-list');
     if (!list) return;
     list.replaceChildren();
+    // Sin ningún precio cargado no se muestra la columna de precios, solo la duración.
+    const hasPrices = site.services.some((s) => formatPrice(s.price, site.currency));
+    $('#servicios-title').textContent = hasPrices ? 'Servicios y precios' : 'Servicios';
+    $('#note-priced').hidden = !hasPrices;
+    $('#note-unpriced').hidden = hasPrices || !site.services.length;
     if (!site.services.length) {
       list.append(el('li', { class: 'menu-empty' }, 'Pronto publicaremos nuestros servicios. Escríbenos por WhatsApp.'));
       return;
@@ -74,6 +79,17 @@
     for (const s of site.services) {
       const price = formatPrice(s.price, site.currency);
       const duration = formatDuration(s.duration);
+      if (!hasPrices) {
+        list.append(
+          el('li', { class: 'menu-item' },
+            el('div', { class: 'menu-row' },
+              el('span', { class: 'menu-name' }, s.name),
+              duration ? el('span', { class: 'menu-meta' }, duration) : null,
+            ),
+          ),
+        );
+        continue;
+      }
       list.append(
         el('li', { class: 'menu-item' },
           el('div', { class: 'menu-row' },
@@ -177,7 +193,7 @@
       render(await res.json());
     } catch {
       // API unavailable: keep the static content already in the HTML.
-      $$('[data-wa]').forEach((a) => { a.href = waLink('5356136763'); });
+      $$('[data-wa]').forEach((a) => { a.href = waLink('5356136763', a.dataset.waText); });
       galleryData = $$('#gallery-list img').map((img) => ({ url: img.getAttribute('src'), alt: img.alt }));
       $$('#gallery-list .gallery-item').forEach((b, i) => b.setAttribute('data-index', i));
     }
